@@ -1,0 +1,15 @@
+venv/ 
+.venv/ 
+__pycache__/ 
+*.pyc 
+.env 
+.DS_Store 
+models/*.gguf 
+models/*.bin 
+*.sqlite3 
+.vscode/ 
+*.log 
+models/ 
+*.db 
+uploads/ 
+instance/ 

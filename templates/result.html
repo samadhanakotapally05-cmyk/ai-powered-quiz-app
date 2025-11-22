@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results</title>
+  <style>
+    /* Root color variables for easy theme adjustments */
+    :root {
+      --color-background: #f8f9fa;
+      --color-white: #ffffff;
+      --color-gray-light: #f2f2f2;
+      --color-gray-dark: #555;
+      --color-primary: #007BFF;
+      --color-primary-dark: #0056b3;
+      --color-border: #ccc;
+      --color-shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: var(--color-background);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      overflow: auto;
+    }
+    h2 {
+      color: var(--color-gray-dark);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .results-container {
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--color-white);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px var(--color-shadow);
+      overflow: auto;
+      max-height: 80vh;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+    tr:nth-child(even) {
+      background-color: var(--color-gray-light);
+    }
+    tr:hover {
+      background-color: #e9ecef;
+    }
+    a {
+      margin-top: 20px;
+      display: inline-block;
+      text-decoration: none;
+      color: var(--color-primary);
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    a:hover {
+      color: var(--color-primary-dark);
+    }
+    .explanation {
+      font-style: italic;
+      color: var(--color-gray-dark);
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Quiz Results</h2>
+
+  <div class="results-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Your Answer</th>
+          <th>Correct Answer</th>
+          <th>Score</th>
+          <th>Difficulty</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for result in results %}
+        <tr>
+          <td>{{ result.question }}</td>
+          <td>{{ result.user_answer }}</td>
+          <td>{{ result.correct_answer }}</td>
+          <td>{{ result.score }}</td>
+          <td>{{ result.difficulty }}</td>
+          <td class="explanation">{{ result.explanation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="{{ url_for('dashboard') }}">← Go to Dashboard</a>
+</body>
+</html>

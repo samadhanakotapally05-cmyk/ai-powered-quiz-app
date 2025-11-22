@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard</title>
+  <style>
+    /* Root color variables for easy theme adjustments */
+    :root {
+      --color-primary: #007BFF;
+      --color-primary-dark: #0056b3;
+      --color-secondary: #17a2b8;
+      --color-success: #28a745;
+      --color-warning: #ffc107;
+      --color-danger: #dc3545;
+      --color-gray-light: #f8f9fa;
+      --color-gray-medium: #6c757d;
+      --color-gray-dark: #343a40;
+      --color-bg: #f4f7fc;
+      --shadow-light: rgba(0, 0, 0, 0.07);
+      --shadow-medium: rgba(0, 0, 0, 0.15);
+      --shadow-strong: rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: var(--color-gray-dark);
+      user-select: none;
+    }
+    h2, h3 {
+      color: var(--color-gray-dark);
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      margin-bottom: 16px;
+    }
+    a, button {
+      user-select: auto;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+    }
+    li {
+      background: var(--color-gray-light);
+      margin: 10px 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px var(--shadow-light);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+      cursor: default;
+    }
+    li:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px var(--shadow-medium);
+      background-color: #e6f0fa;
+    }
+    .details {
+      display: none;
+      margin-top: 10px;
+      margin-left: 20px;
+      background: #dff1ff;
+      padding: 14px 18px;
+      border-left: 5px solid var(--color-primary);
+      border-radius: 0 8px 8px 0;
+      box-shadow: inset 0 0 10px rgba(0,123,255,0.15);
+      font-size: 0.95rem;
+      color: var(--color-gray-dark);
+      line-height: 1.5;
+      user-select: text;
+    }
+    button {
+      margin-top: 12px;
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 3px 8px var(--shadow-light);
+      transition: background-color 0.3s ease, transform 0.15s ease, box-shadow 0.3s ease;
+      font-size: 0.95rem;
+      user-select: auto;
+    }
+    button:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--shadow-medium);
+    }
+    button:focus {
+      outline: 3px solid var(--color-secondary);
+      outline-offset: 2px;
+    }
+    .footer-links {
+      margin-top: auto;
+      padding: 20px 0 15px 0;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255 255 255 / 0.75);
+      border-top: 1px solid #ccc;
+      border-radius: 10px 10px 0 0;
+      flex-wrap: wrap;
+      user-select: none;
+      box-shadow: 0 -4px 12px var(--shadow-light);
+    }
+    .chatbot-link {
+      display: flex;
+      align-items: center;
+      color: var(--color-primary);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      gap: 8px;
+      font-size: 1.1rem;
+    }
+    .chatbot-link:hover {
+      color: var(--color-primary-dark);
+      text-decoration: underline;
+    }
+    a.simple-link {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    a.simple-link:hover {
+      color: var(--color-primary-dark);
+      text-decoration: underline;
+    }
+    /* Style for charts and cards container */
+    .charts-container {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+      justify-content: center;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .chart-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 6px 18px var(--shadow-light);
+      flex: 1 1 320px;
+      max-width: 360px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .chart-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px var(--shadow-medium);
+    }
+    canvas {
+      max-width: 100%;
+      height: 280px !important;
+    }
+    .summary-cards {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+      justify-content: center;
+    }
+    .summary-card {
+      flex: 1 1 280px;
+      max-width: 330px;
+      background: white;
+      border-radius: 15px;
+      padding: 30px 25px;
+      box-shadow: 0 9px 30px var(--shadow-light);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    .summary-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px var(--shadow-medium);
+    }
+    .summary-card .label {
+      font-size: 22px;
+      color: var(--color-primary);
+      margin-bottom: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .summary-card .value {
+      font-size: 58px;
+      color: var(--color-secondary);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    /* Weak questions styling */
+    p strong {
+      color: var(--color-danger);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    ul li {
+      font-weight: 600;
+      color: #222;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      padding-left: 8px;
+      border-left: 4px solid var(--color-danger);
+      margin-bottom: 12px;
+      background: #ffebeb;
+      border-radius: 6px;
+      user-select: text;
+      transition: background-color 0.3s ease;
+    }
+    ul li:hover {
+      background-color: #ffd6d6;
+    }
+    /* Recommended Topics list */
+    h3 + ul li {
+      border-left-color: var(--color-primary);
+      background: #e5f0ff;
+      color: #004a99;
+      cursor: default;
+    }
+    h3 + ul li a {
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    h3 + ul li a:hover {
+      color: var(--color-primary-dark);
+      text-decoration: underline;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .charts-container, .summary-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      ul {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+  <script>
+    function toggleDetails(quizId) {
+      const el = document.getElementById("quiz_" + quizId);
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Data for charts from Flask variables
+      const difficultyCount = {
+        easy: {{ difficulty_count.get('easy', 0) }},
+        medium: {{ difficulty_count.get('medium', 0) }},
+        hard: {{ difficulty_count.get('hard', 0) }}
+      };
+
+      const totalQuestions = difficultyCount.easy + difficultyCount.medium + difficultyCount.hard;
+      const totalCorrect = Math.round(totalQuestions * ({{ correct_percentage if correct_percentage is defined else 0 }} / 100));
+      const totalIncorrect = totalQuestions - totalCorrect;
+
+      // Difficulty donut chart
+      const ctxDifficulty = document.getElementById('difficultyChart').getContext('2d');
+      new Chart(ctxDifficulty, {
+        type: 'doughnut',
+        data: {
+          labels: ['Easy', 'Medium', 'Hard'],
+          datasets: [{
+            data: [difficultyCount.easy, difficultyCount.medium, difficultyCount.hard],
+            backgroundColor: [
+              'rgba(40, 167, 69, 0.85)',    // Green (success)
+              'rgba(255, 193, 7, 0.85)',   // Yellow (warning)
+              'rgba(220, 53, 69, 0.85)'    // Red (danger)
+            ],
+            borderColor: '#fff',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: {font: {weight: 'bold', size: 14}}},
+            tooltip: {enabled: true}
+          }
+        }
+      });
+
+      // Correctness donut chart
+      const ctxCorrectness = document.getElementById('correctnessChart').getContext('2d');
+      new Chart(ctxCorrectness, {
+        type: 'doughnut',
+        data: {
+          labels: ['Correct', 'Incorrect'],
+          datasets: [{
+            data: [totalCorrect, totalIncorrect],
+            backgroundColor: [
+              'rgba(23, 162, 184, 0.85)', // Teal Blue (secondary)
+              'rgba(108, 117, 125, 0.85)' // Gray (medium)
+            ],
+            borderColor: '#fff',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: {font: {weight: 'bold', size: 14}}},
+            tooltip: {enabled: true}
+          }
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>Welcome, {{ current_user.username }}</h2>
+  <a href="{{ url_for('upload') }}" class="simple-link" title="Create a new quiz">Create Quiz</a>
+  <h3>Your Quiz History</h3>
+  {% if quiz_summaries %}
+  <ul>
+    {% for quiz_id, count, avg in quiz_summaries %}
+    <li>
+      Quiz ID {{ quiz_id }} ({{ count }} questions, Avg: {{ "%.2f"|format(avg) }})
+      <button aria-expanded="false" aria-controls="quiz_{{ quiz_id }}" onclick="toggleDetails('{{ quiz_id }}')">Show/Hide Questions</button>
+      <div class="details" id="quiz_{{ quiz_id }}">
+        <ul>
+          {% for q, ua, ca, score, diff in quiz_details.get(quiz_id, []) %}
+          <li>
+            <strong>Q:</strong> {{ q }}<br />
+            <strong>Your Answer:</strong> {{ ua }}<br />
+            <strong>Correct:</strong> {{ ca }}<br />
+            <strong>Score:</strong> {{ score }}<br />
+            <strong>Difficulty:</strong> {{ diff }}
+          </li>
+          <br />
+          {% endfor %}
+        </ul>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No quiz history yet.</p>
+  {% endif %}
+
+  <h3>Analytics</h3>
+
+  <div class="summary-cards" role="region" aria-label="Summary cards">
+    <div class="summary-card" role="region" aria-labelledby="avgScoreLabel">
+      <div class="label" id="avgScoreLabel">Average Score</div>
+      <div class="value">{{ avg_score }}</div>
+    </div>
+  </div>
+
+  <div class="charts-container" aria-label="Quiz analytics charts">
+    <div class="chart-card">
+      <h4>Difficulty Distribution</h4>
+      <canvas id="difficultyChart" aria-label="Difficulty distribution chart" role="img"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>Correct vs Incorrect Answers</h4>
+      <canvas id="correctnessChart" aria-label="Correct versus incorrect answers chart" role="img"></canvas>
+    </div>
+  </div>
+
+  <p><strong>Weak Questions:</strong></p>
+  <ul>
+    {% for q in weak_questions %}
+    <li>{{ q }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Recommended Topics to Revise</h3>
+  <ul>
+    {% for topic in recommendations %}
+    <li>
+      {{ topic }} —
+      <a href="https://en.wikipedia.org/wiki/{{ topic | replace(' ', '_') }}" target="_blank" rel="noopener noreferrer" title="Learn more about {{ topic }}">{{ topic }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="footer-links">
+    <a href="{{ url_for('chatbot') }}" class="chatbot-link" title="Ask Quiz Assistant">
+      <img src="{{ url_for('static', filename='chat.png') }}" alt="Quiz Assistant" style="width: 32px; height: 32px;">
+      Ask Quiz Assistant
+    </a>
+    <a href="{{ url_for('logout') }}" class="simple-link" title="Logout from your account">Logout</a>
+  </div>
+</body>
+</html>
+
